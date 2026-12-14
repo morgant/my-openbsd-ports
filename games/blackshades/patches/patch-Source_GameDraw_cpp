@@ -1,0 +1,33 @@
+Index: Source/GameDraw.cpp
+--- Source/GameDraw.cpp.orig
++++ Source/GameDraw.cpp
+@@ -765,7 +765,7 @@ int Game::DrawGLScene(void)									
+ 
+ 				GLfloat LightAmbient[]=	{ fogcolorr/4, fogcolorg/4, fogcolorb/4, 1.0f};
+ 
+-				GLfloat LightDiffuse[]=	{ fogcolorr*1.6, fogcolorg*1.6, fogcolorr*1.6, 1.0f };
++				GLfloat LightDiffuse[]=	{ fogcolorr * 1.6f, fogcolorg * 1.6f, fogcolorr * 1.6f, 1.0f };
+ 
+ 				glLightfv(GL_LIGHT0, GL_AMBIENT, LightAmbient);		
+ 
+@@ -775,9 +775,9 @@ int Game::DrawGLScene(void)									
+ 
+ 			if(environment!=sunny_environment){
+ 
+-				GLfloat LightAmbient[]=	{ fogcolorr*.8, fogcolorg*.8, fogcolorb*.8, 1.0f};
++				GLfloat LightAmbient[]=	{ fogcolorr * 0.8f, fogcolorg * 0.8f, fogcolorb * 0.8f, 1.0f};
+ 
+-				GLfloat LightDiffuse[]=	{ fogcolorr*.8, fogcolorg*.8, fogcolorr*.8, 1.0f };
++				GLfloat LightDiffuse[]=	{ fogcolorr * 0.8f, fogcolorg * 0.8f, fogcolorr * 0.8f, 1.0f };
+ 
+ 				glLightfv(GL_LIGHT0, GL_AMBIENT, LightAmbient);		
+ 
+@@ -809,7 +809,7 @@ int Game::DrawGLScene(void)									
+ 
+ 			GLfloat LightAmbient[]=		{ 0, 0, 0, 1.0f};
+ 
+-			GLfloat LightDiffuse[]=		{ .1+sinefluct/5, 0, 0, 1.0f };
++			GLfloat LightDiffuse[]=		{ 0.1f + sinefluct/5, 0, 0, 1.0f };
+ 
+ 			
+ 

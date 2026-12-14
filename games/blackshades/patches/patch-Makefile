@@ -1,0 +1,50 @@
+Index: Makefile
+--- Makefile.orig
++++ Makefile
+@@ -1,14 +1,19 @@
+-CC := gcc
+-CXX := g++
+-LINKER := g++
+-ASM := nasm
++PREFIX ?= /usr/local
++CC ?= gcc
++CXX ?= g++
++LINKER ?= g++
++ASM ?= nasm
+ SRCDIR := ./Source
+ BINDIR := ./objs
+ EXE := $(BINDIR)/blackshades
++DATADIR := ./Data
++CFGFILE := ./config.txt
++INSTALL ?= install
++INSTALLDIR ?= $(PREFIX)/share/blackshades
+ 
+-CFLAGS := -O2 -Wall -g $(shell sdl-config --cflags) -I$(SRCDIR) -include Source/Support.h
+-CXXFLAGS := $(CFLAGS)
+-LDFLAGS := $(shell sdl-config --libs) -lGL -lGLU -lopenal -lalut # -framework QuickTime
++CFLAGS += $(shell sdl-config --cflags) -I$(SRCDIR) -include Source/Support.h
++CXXFLAGS += $(shell sdl-config --cflags) -I$(SRCDIR) -include Source/Support.h
++LDFLAGS += $(shell sdl-config --libs) -lSDL_image -lGL -lGLU -lopenal -lalut # -framework QuickTime
+ 
+ # Don't want ogg?
+ #CFLAGS += -DNOOGG
+@@ -62,11 +67,17 @@ $(BINDIR)/%.o: $(SRCDIR)/%.c
+ $(BINDIR)/%.o: $(SRCDIR)/%.asm
+ 	$(ASM) $(ASMFLAGS) -o $@ $<
+ 
+-.PHONY: all bindir blackshades
++.PHONY: all bindir blackshades install
+ all: $(EXE)
+ 
++install: $(EXE)
++	$(INSTALL) -d $(INSTALLDIR)
++	$(INSTALL) $(EXE) $(INSTALLDIR)/
++	cp -R $(DATADIR) $(INSTALLDIR)/
++	$(INSTALL) $(CFGFILE) $(INSTALLDIR)/
++
+ $(EXE): $(BINDIR) $(OBJS)
+-	$(LINKER) -o $(EXE) $(OBJS) $(LDFLAGS)
++	$(LINKER) -o $(EXE) $(OBJS) $(LDFLAGS) $(LDLIBS)
+ 
+ $(BINDIR) :
+ 	$(MAKE) bindir
